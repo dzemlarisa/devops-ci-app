@@ -150,7 +150,7 @@ jobs:
       - name: Deploy with Ansible
         working-directory: ansible
         run: |
-          ansible-playbook -i inventory/prod.ini site.yml -e "app_tag=1234567890"
+          ansible-playbook -i inventory/prod.ini site.yml -e "app_tag=${{ github.sha }}"
 
       - name: Check through Nginx
         run: |
